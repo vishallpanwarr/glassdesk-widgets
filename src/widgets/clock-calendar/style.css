@@ -1,0 +1,320 @@
+.cc-card {
+  padding: 18px 20px 16px;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+body.size-compact .cc-card {
+  padding: 13px 15px 12px;
+  gap: 8px;
+}
+
+body.size-expanded .cc-card {
+  padding: 22px 24px 20px;
+  gap: 16px;
+}
+
+/* Clock section */
+.cc-clock-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cc-clock-section.is-hidden {
+  display: none;
+}
+
+.cc-analog-wrap {
+  width: 124px;
+  height: 124px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.size-compact .cc-analog-wrap {
+  width: 98px;
+  height: 98px;
+}
+
+body.size-expanded .cc-analog-wrap {
+  width: 148px;
+  height: 148px;
+}
+
+/* Make analog clock larger if calendar is hidden */
+.cc-card.no-calendar .cc-analog-wrap {
+  width: 152px;
+  height: 152px;
+}
+
+.cc-analog-wrap.is-hidden {
+  display: none;
+}
+
+.cc-analog-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dial-bg {
+  fill: rgba(255, 255, 255, 0.04);
+}
+
+.dial-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 1.5;
+}
+
+.tick-minor {
+  stroke: var(--glass-text);
+  stroke-opacity: 0.28;
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.tick-major {
+  stroke: var(--glass-text);
+  stroke-opacity: 0.78;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.hand {
+  stroke-linecap: round;
+}
+
+.hand-hour {
+  stroke: var(--glass-text);
+  stroke-width: 3.6;
+}
+
+.hand-minute {
+  stroke: var(--glass-text);
+  stroke-width: 2.5;
+}
+
+.hand-second {
+  stroke: var(--glass-accent);
+  stroke-width: 1.5;
+}
+
+.hand-second.is-hidden {
+  display: none;
+}
+
+.center-pin-outer {
+  fill: var(--glass-accent);
+}
+
+.center-pin-inner {
+  fill: #ffffff;
+}
+
+/* Digital clock */
+.cc-digital-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cc-digital-wrap.is-hidden {
+  display: none;
+}
+
+.cc-time-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+.cc-time-main {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+body.size-compact .cc-time-main {
+  font-size: 26px;
+}
+
+body.size-expanded .cc-time-main {
+  font-size: 38px;
+}
+
+.cc-time-sec {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--glass-accent);
+  min-width: 20px;
+}
+
+.cc-time-sec.is-hidden {
+  display: none;
+}
+
+.cc-time-ampm {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--glass-text-muted);
+  margin-left: 2px;
+}
+
+.cc-time-ampm.is-hidden {
+  display: none;
+}
+
+.cc-date-line {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--glass-text-muted);
+  letter-spacing: 0.01em;
+}
+
+body.size-compact .cc-date-line {
+  font-size: 11.5px;
+}
+
+/* Divider */
+.cc-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  flex-shrink: 0;
+}
+
+.cc-divider.is-hidden {
+  display: none;
+}
+
+/* Calendar section */
+.cc-calendar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+}
+
+.cc-calendar-section.is-hidden {
+  display: none;
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.cal-month-btn {
+  background: transparent;
+  border: none;
+  color: var(--glass-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  padding: 3px 6px;
+  margin-left: -6px;
+  border-radius: 8px;
+  text-shadow: inherit;
+  transition: background-color 140ms ease;
+}
+
+.cal-month-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cal-nav-btn {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--glass-text);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.cal-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--glass-text-muted);
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.cal-cell {
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 120ms ease;
+}
+
+body.size-compact .cal-cell {
+  height: 23px;
+  font-size: 11px;
+}
+
+body.size-expanded .cal-cell {
+  height: 31px;
+  font-size: 13px;
+}
+
+.cal-cell.is-outside {
+  opacity: 0.36;
+}
+
+.cal-cell.is-today {
+  background: var(--glass-accent);
+  color: #0b1120;
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}

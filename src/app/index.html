@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlassDesk — Control Center</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Custom Frameless Titlebar -->
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <img src="../../assets/icon.png" alt="GlassDesk" class="brand-logo" />
+        <span class="brand-name">GlassDesk</span>
+        <span class="brand-badge">Control Center</span>
+      </div>
+
+      <div class="titlebar-actions">
+        <button type="button" class="tb-btn" id="btn-minimize" title="Minimize">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+        <button type="button" class="tb-btn" id="btn-hide" title="Hide to System Tray">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="tb-btn tb-btn-danger" id="btn-quit" title="Quit GlassDesk Completely">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <section class="sidebar-section">
+          <div class="sidebar-heading">Active Widgets</div>
+          <div class="widget-list" id="widget-list"></div>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="sidebar-heading">Add Widget</div>
+          <div class="add-widget-list" id="add-widget-list"></div>
+        </section>
+
+        <section class="sidebar-footer">
+          <label class="toggle-row compact-toggle">
+            <span class="toggle-label">
+              <span>Launch on Windows Boot</span>
+            </span>
+            <input type="checkbox" id="toggle-autostart" class="switch-input" />
+            <span class="switch-track"></span>
+          </label>
+
+          <div class="quick-bar">
+            <button type="button" class="ghost-btn" id="btn-toggle-all">Hide All</button>
+            <button type="button" class="ghost-btn" id="btn-lock-all">Lock All</button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Main Inspector Area -->
+      <main class="inspector" id="inspector">
+        <div class="empty-state" id="empty-state" hidden>
+          <h2>No Widget Selected</h2>
+          <p>Add a widget from the sidebar to customize its glassmorphism theme and desktop layout.</p>
+        </div>
+
+        <div class="inspector-content" id="inspector-content">
+          <!-- Selected Widget Header -->
+          <div class="inspector-header">
+            <div class="inspector-title-group">
+              <h1 id="selected-widget-name">Clock &amp; Calendar</h1>
+              <span class="type-pill" id="selected-widget-type">clock-calendar</span>
+            </div>
+            <div class="inspector-header-actions">
+              <button type="button" class="secondary-btn" id="btn-focus-widget">Focus</button>
+              <button type="button" class="secondary-btn" id="btn-reset-pos">Reset Position</button>
+              <button type="button" class="danger-btn" id="btn-remove-widget">Remove</button>
+            </div>
+          </div>
+
+          <!-- Live Glass Theme Preview Strip -->
+          <section class="preview-banner">
+            <div class="preview-backdrop">
+              <div class="preview-orb preview-orb-1"></div>
+              <div class="preview-orb preview-orb-2"></div>
+              <div class="preview-glass-sample" id="preview-glass-sample">
+                <div class="preview-sample-top">
+                  <span class="preview-dot" id="preview-dot"></span>
+                  <span class="preview-sample-title">Live Glass Preview</span>
+                </div>
+                <div class="preview-sample-time" id="preview-sample-time">10:10</div>
+                <div class="preview-sample-sub">Crisp white typography &amp; frosted glass</div>
+              </div>
+            </div>
+          </section>
+
+          <div class="panels-grid">
+            <!-- Appearance Panel -->
+            <section class="panel-card">
+              <div class="panel-header">
+                <h2>Glassmorphism &amp; Colors</h2>
+                <button type="button" class="text-action-btn" id="btn-apply-all">Apply to All Widgets</button>
+              </div>
+
+              <div class="control-stack">
+                <div class="slider-control">
+                  <div class="control-label-row">
+                    <label for="ctrl-bg-opacity">Background Opacity</label>
+                    <span class="value-badge" id="val-bg-opacity">30%</span>
+                  </div>
+                  <input type="range" id="ctrl-bg-opacity" min="0" max="95" step="1" />
+                </div>
+
+                <div class="slider-control">
+                  <div class="control-label-row">
+                    <label for="ctrl-blur">Blur / Frost Intensity</label>
+                    <span class="value-badge" id="val-blur">18px</span>
+                  </div>
+                  <input type="range" id="ctrl-blur" min="0" max="40" step="1" />
+                </div>
+
+                <div class="slider-control">
+                  <div class="control-label-row">
+                    <label for="ctrl-border-opacity">Border Opacity</label>
+                    <span class="value-badge" id="val-border-opacity">24%</span>
+                  </div>
+                  <input type="range" id="ctrl-border-opacity" min="0" max="85" step="1" />
+                </div>
+
+                <div class="color-grid">
+                  <div class="color-control">
+                    <label for="ctrl-bg-color">Background Tint</label>
+                    <div class="color-row">
+                      <input type="color" id="ctrl-bg-color" />
+                      <div class="swatch-row" data-target="bgColor">
+                        <button type="button" class="swatch" data-color="#0f172a" style="background:#0f172a" title="Deep Slate"></button>
+                        <button type="button" class="swatch" data-color="#000000" style="background:#000000" title="Pure Black"></button>
+                        <button type="button" class="swatch" data-color="#1e1b4b" style="background:#1e1b4b" title="Midnight Indigo"></button>
+                        <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff" title="Frosted Light"></button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="color-control">
+                    <label for="ctrl-text-color">Text Color</label>
+                    <div class="color-row">
+                      <input type="color" id="ctrl-text-color" />
+                      <div class="swatch-row" data-target="textColor">
+                        <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff" title="Crisp White"></button>
+                        <button type="button" class="swatch" data-color="#e2e8f0" style="background:#e2e8f0" title="Soft Ice"></button>
+                        <button type="button" class="swatch" data-color="#fef08a" style="background:#fef08a" title="Warm Cream"></button>
+                        <button type="button" class="swatch" data-color="#0f172a" style="background:#0f172a" title="Dark Slate"></button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="color-control">
+                    <label for="ctrl-accent-color">Accent Color</label>
+                    <div class="color-row">
+                      <input type="color" id="ctrl-accent-color" />
+                      <div class="swatch-row" data-target="accentColor">
+                        <button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8" title="Sky Blue"></button>
+                        <button type="button" class="swatch" data-color="#a855f7" style="background:#a855f7" title="Violet"></button>
+                        <button type="button" class="swatch" data-color="#34d399" style="background:#34d399" title="Emerald"></button>
+                        <button type="button" class="swatch" data-color="#f43f5e" style="background:#f43f5e" title="Rose"></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Layout & Behavior Panel -->
+            <section class="panel-card">
+              <div class="panel-header">
+                <h2>Layout &amp; Behavior</h2>
+              </div>
+
+              <div class="control-stack">
+                <div class="segmented-control-wrap">
+                  <span class="field-title">Widget Size</span>
+                  <div class="segmented-control" id="size-segmented">
+                    <button type="button" class="seg-btn" data-size="compact">Compact</button>
+                    <button type="button" class="seg-btn" data-size="normal">Normal</button>
+                    <button type="button" class="seg-btn" data-size="expanded">Expanded</button>
+                  </div>
+                </div>
+
+                <label class="toggle-row">
+                  <span class="toggle-label">
+                    <span>Lock Position</span>
+                    <small>Prevent accidental dragging or resizing</small>
+                  </span>
+                  <input type="checkbox" id="ctrl-locked" class="switch-input" />
+                  <span class="switch-track"></span>
+                </label>
+
+                <label class="toggle-row">
+                  <span class="toggle-label">
+                    <span>Always on Top</span>
+                    <small>Keep widget floating above other windows</small>
+                  </span>
+                  <input type="checkbox" id="ctrl-always-on-top" class="switch-input" />
+                  <span class="switch-track"></span>
+                </label>
+
+                <div class="panel-divider"></div>
+
+                <!-- Dynamic schema-driven options -->
+                <div class="dynamic-options" id="dynamic-options"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

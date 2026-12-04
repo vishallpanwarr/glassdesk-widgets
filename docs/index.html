@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlassDesk — Windows 11 Glassmorphism Desktop Widgets</title>
+  <meta name="description" content="Customizable frosted-glass Clock, Calendar, and Quick Note desktop widgets for Windows 11." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f2744'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23e2f1ff' stroke-width='3'/%3E%3Cline x1='32' y1='32' x2='23' y2='25' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='32' y1='32' x2='43' y2='26' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round'/%3E%3Cline x1='32' y1='32' x2='21' y2='41' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <div class="bg-orb bg-orb-a"></div>
+    <div class="bg-orb bg-orb-b"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+        </span>
+        <span class="brand-text">GlassDesk</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#preview">Live Preview</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install Guide</a>
+        <a href="#top" id="nav-github-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <span class="hero-pill">Windows 11 • Free &amp; Open Source</span>
+        <h1>Minimalist Glassmorphism Widgets for Your Windows Desktop.</h1>
+        <p class="hero-sub">
+          Bring a clean analog &amp; digital clock, monthly calendar, and frosted sticky notes directly to your Windows 11 desktop—with live blur, transparency, and color controls.
+        </p>
+
+        <div class="download-actions">
+          <a href="#" class="btn-primary" id="btn-download-installer" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="download-btn-label">Download for Windows 11 (.exe)</span>
+          </a>
+          <a href="#" class="btn-secondary" id="btn-download-portable" target="_blank" rel="noopener noreferrer">
+            Portable .exe
+          </a>
+        </div>
+
+        <div class="release-meta" id="release-meta">
+          <span>Version <strong id="release-version">v1.0.0</strong></span>
+          <span class="dot-sep">•</span>
+          <span>Windows 10 / 11 (x64)</span>
+          <span class="dot-sep">•</span>
+          <span id="release-size">Installer &amp; Portable</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Widget Preview -->
+    <section class="preview-section container" id="preview">
+      <div class="section-head">
+        <h2>Try the Glass Customizer Live</h2>
+        <p>Adjust transparency, frost blur, colors, and wallpaper contrast right in your browser.</p>
+      </div>
+
+      <div class="playground-grid">
+        <!-- Wallpaper + Live Glass Widget Canvas -->
+        <div class="preview-stage wp-aurora" id="preview-stage">
+          <div class="wallpaper-switcher">
+            <button type="button" class="wp-chip is-active" data-wp="wp-aurora">Aurora</button>
+            <button type="button" class="wp-chip" data-wp="wp-dusk">Mountain Dusk</button>
+            <button type="button" class="wp-chip" data-wp="wp-ocean">Deep Ocean</button>
+            <button type="button" class="wp-chip" data-wp="wp-light">Daylight</button>
+          </div>
+
+          <div class="live-widget-card" id="live-widget-card">
+            <div class="lw-clock-block" id="lw-clock-block">
+              <div class="lw-analog-wrap" id="lw-analog-wrap">
+                <svg class="lw-analog-svg" viewBox="0 0 160 160" aria-label="Interactive analog clock preview">
+                  <circle class="lw-dial-bg" cx="80" cy="80" r="72"></circle>
+                  <circle class="lw-dial-ring" cx="80" cy="80" r="72"></circle>
+                  <g id="lw-ticks"></g>
+                  <line id="lw-hand-hour" class="lw-hand lw-hand-hour" x1="80" y1="84" x2="80" y2="42"></line>
+                  <line id="lw-hand-min" class="lw-hand lw-hand-min" x1="80" y1="86" x2="80" y2="26"></line>
+                  <line id="lw-hand-sec" class="lw-hand lw-hand-sec" x1="80" y1="94" x2="80" y2="20"></line>
+                  <circle class="lw-pin-outer" cx="80" cy="80" r="4.5"></circle>
+                  <circle class="lw-pin-inner" cx="80" cy="80" r="2.2"></circle>
+                </svg>
+              </div>
+              <div class="lw-digital-wrap" id="lw-digital-wrap">
+                <div class="lw-time-row">
+                  <span id="lw-time">10:10</span>
+                  <span class="lw-sec" id="lw-sec">00</span>
+                  <span class="lw-ampm" id="lw-ampm">AM</span>
+                </div>
+                <div class="lw-date" id="lw-date">Friday, Dec 4</div>
+              </div>
+            </div>
+
+            <div class="lw-divider" id="lw-divider"></div>
+
+            <div class="lw-cal-block" id="lw-cal-block">
+              <div class="lw-cal-header">
+                <span id="lw-cal-month">December 2026</span>
+                <div class="lw-cal-nav">
+                  <button type="button" id="lw-cal-prev" aria-label="Previous month">&lsaquo;</button>
+                  <button type="button" id="lw-cal-next" aria-label="Next month">&rsaquo;</button>
+                </div>
+              </div>
+              <div class="lw-cal-weekdays" id="lw-cal-weekdays"></div>
+              <div class="lw-cal-grid" id="lw-cal-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Controls Panel -->
+        <div class="controls-panel">
+          <h3>Widget Controls</h3>
+
+          <div class="ctrl-group">
+            <div class="ctrl-row">
+              <label for="pv-opacity">Background Opacity</label>
+              <span class="ctrl-val" id="pv-opacity-val">30%</span>
+            </div>
+            <input type="range" id="pv-opacity" min="0" max="95" value="30" />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-row">
+              <label for="pv-blur">Blur / Frost Intensity</label>
+              <span class="ctrl-val" id="pv-blur-val">18px</span>
+            </div>
+            <input type="range" id="pv-blur" min="0" max="36" value="18" />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-row">
+              <label for="pv-border">Border Glow Opacity</label>
+              <span class="ctrl-val" id="pv-border-val">24%</span>
+            </div>
+            <input type="range" id="pv-border" min="0" max="80" value="24" />
+          </div>
+
+          <div class="ctrl-colors">
+            <label class="color-chip">
+              <span>Tint</span>
+              <input type="color" id="pv-bg-color" value="#0f172a" />
+            </label>
+            <label class="color-chip">
+              <span>Text</span>
+              <input type="color" id="pv-text-color" value="#ffffff" />
+            </label>
+            <label class="color-chip">
+              <span>Accent</span>
+              <input type="color" id="pv-accent-color" value="#38bdf8" />
+            </label>
+          </div>
+
+          <div class="ctrl-toggles">
+            <label class="check-pill">
+              <input type="checkbox" id="pv-show-analog" checked />
+              <span>Analog Clock</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="pv-show-digital" checked />
+              <span>Digital Clock</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="pv-show-calendar" checked />
+              <span>Calendar</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="pv-24h" />
+              <span>24-Hour Format</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="features-section container" id="features">
+      <div class="section-head">
+        <h2>Designed for Clean Windows 11 Desktops</h2>
+        <p>Lightweight, offline-first, and built without bloat or background telemetry.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <h3>Real-Time Glassmorphism</h3>
+          <p>Tune background opacity from 0% to 95%, frosted blur intensity, border sheen, tint, text, and accent colors with instant live sync.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Multi-Widget Control Center</h3>
+          <p>Manage multiple Clock &amp; Calendar and Quick Note widgets from a single minimalist hub, with compact, normal, and expanded sizes.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Lock Position &amp; Tray Mode</h3>
+          <p>Drag widgets anywhere on multi-monitor setups, lock positions to avoid accidental moves, and keep GlassDesk tucked cleanly in the Windows tray.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Local Persistence &amp; Auto-Start</h3>
+          <p>Every position, note, and color preference saves locally to JSON and restores automatically—with an optional Windows boot toggle.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Windows 11 Installation & SmartScreen Guide -->
+    <section class="install-section container" id="install">
+      <div class="section-head">
+        <h2>Windows 11 Installation Guide</h2>
+        <p>Up and running in under 30 seconds.</p>
+      </div>
+
+      <div class="install-steps">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <div>
+            <h3>Download GlassDesk</h3>
+            <p>Choose the <strong>Windows Installer (.exe)</strong> for Start Menu &amp; Desktop shortcuts, or the <strong>Portable .exe</strong> to run immediately without installing.</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <div>
+            <h3>Allow Unsigned App via SmartScreen</h3>
+            <p>Because GlassDesk is an independent open-source build without a paid EV code-signing certificate, Windows Defender SmartScreen may show <em>&ldquo;Windows protected your PC&rdquo;</em>. Click <strong>More info</strong> &rarr; <strong>Run anyway</strong> to launch safely.</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <div>
+            <h3>Customize &amp; Lock</h3>
+            <p>Drag your Clock &amp; Calendar widget anywhere on screen, dial in your glass opacity and accent color in the Control Center, then enable <strong>Lock Position</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <span>GlassDesk &mdash; MIT Licensed Open Source Project</span>
+    <a href="#" id="footer-releases-link" target="_blank" rel="noopener noreferrer">All Releases on GitHub</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

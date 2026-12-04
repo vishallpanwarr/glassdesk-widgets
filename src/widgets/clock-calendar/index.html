@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clock &amp; Calendar Widget</title>
+  <link rel="stylesheet" href="../shared/widget-base.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-unlocked size-normal">
+  <div class="widget-shell">
+    <main class="glass-card cc-card" id="widget-card">
+      <div class="widget-status-pill" aria-hidden="true">
+        <span class="widget-status-dot"></span>
+        <span id="widget-status-label">Drag</span>
+      </div>
+
+      <!-- Clock Section (Analog + Digital) -->
+      <section class="cc-clock-section" id="clock-section">
+        <div class="cc-analog-wrap" id="analog-wrap">
+          <svg class="cc-analog-svg" viewBox="0 0 160 160" aria-label="Analog clock">
+            <defs>
+              <filter id="hand-shadow" x="-25%" y="-25%" width="150%" height="150%">
+                <feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#000000" flood-opacity="0.45" />
+              </filter>
+            </defs>
+            <circle class="dial-bg" cx="80" cy="80" r="72" />
+            <circle class="dial-ring" cx="80" cy="80" r="72" />
+            <g id="clock-ticks"></g>
+            <g filter="url(#hand-shadow)">
+              <line id="hand-hour" class="hand hand-hour" x1="80" y1="84" x2="80" y2="42" />
+              <line id="hand-minute" class="hand hand-minute" x1="80" y1="86" x2="80" y2="26" />
+              <line id="hand-second" class="hand hand-second" x1="80" y1="94" x2="80" y2="20" />
+              <circle class="center-pin-outer" cx="80" cy="80" r="4.5" />
+              <circle class="center-pin-inner" cx="80" cy="80" r="2.2" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="cc-digital-wrap" id="digital-wrap">
+          <div class="cc-time-row">
+            <span class="cc-time-main" id="digital-time">12:00</span>
+            <span class="cc-time-sec" id="digital-sec">00</span>
+            <span class="cc-time-ampm" id="digital-ampm">AM</span>
+          </div>
+          <div class="cc-date-line" id="digital-date">Friday, Dec 4</div>
+        </div>
+      </section>
+
+      <div class="cc-divider" id="section-divider"></div>
+
+      <!-- Monthly Calendar Section -->
+      <section class="cc-calendar-section" id="calendar-section">
+        <header class="cal-header">
+          <button type="button" class="cal-month-btn no-drag" id="cal-today-btn" title="Jump to current month">
+            <span id="cal-month-label">December 2026</span>
+          </button>
+          <div class="cal-nav no-drag">
+            <button type="button" class="cal-nav-btn" id="cal-prev-btn" aria-label="Previous month" title="Previous month">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="cal-nav-btn" id="cal-next-btn" aria-label="Next month" title="Next month">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="cal-weekdays" id="cal-weekdays"></div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../shared/widget-bridge.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
